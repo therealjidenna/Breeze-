@@ -29,7 +29,7 @@ jobs:
           set -e
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-36"
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35"
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
@@ -53,7 +53,6 @@ jobs:
             rm -rf /tmp/gradle /tmp/gradle.zip
           fi
           chmod +x gradlew
-          ls -la gradlew gradle/wrapper
 
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
