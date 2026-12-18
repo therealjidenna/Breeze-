@@ -47,7 +47,7 @@ jobs:
             GRADLE_BIN=$(find /tmp/gradle -maxdepth 3 -path "*/bin/gradle" -type f | head -n 1)
             test -n "$GRADLE_BIN"
             chmod +x "$GRADLE_BIN"
-            "$GRADLE_BIN" wrapper \
+            "$GRADLE_BIN" --no-daemon wrapper \
               --gradle-version "${GRADLE_VERSION}" \
               --distribution-type bin
             rm -rf /tmp/gradle /tmp/gradle.zip
@@ -55,4 +55,4 @@ jobs:
           chmod +x gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
