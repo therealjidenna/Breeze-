@@ -16,6 +16,7 @@ import com.google.android.gms.nearby.connection.ConnectionInfo
 import com.google.android.gms.nearby.connection.ConnectionLifecycleCallback
 import com.google.android.gms.nearby.connection.ConnectionOptions
 import com.google.android.gms.nearby.connection.ConnectionResolution
+import com.google.android.gms.nearby.connection.ConnectionType
 import com.google.android.gms.nearby.connection.ConnectionsClient
 import com.google.android.gms.nearby.connection.DiscoveredEndpointInfo
 import com.google.android.gms.nearby.connection.DiscoveryOptions
@@ -254,7 +255,7 @@ class BreezeNearbyManager(private val context: Context) {
 
     fun connectToPeer(peer: NearbyPeer) {
         val connectionOptions = ConnectionOptions.Builder()
-            .setConnectionType(ConnectionOptions.ConnectionType.DISRUPTIVE)
+            .setConnectionType(ConnectionType.DISRUPTIVE)
             .build()
 
         client.requestConnection(
